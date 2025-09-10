@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Continuous Photo Animation</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-color: #f0f0f0;
+  }
+
+  #photo {
+    width: 150px;
+    position: relative;
+    left: -150px; /* Start off-screen */
+    transition: left 2s linear;
+  }
+</style>
+</head>
+<body>
+
+<!-- Embedded base64 image -->
+<img id="photo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAACWCAYAAADnS0NmAAAACXBIWXMAAAsTAAALEwEAmpwYAAABG0lEQVR4nO3SsQ2AIBAEwXr/0ZixQi8ZwcJPIi+Xx4gAAAAAAAAAAAAAAP4M6hVfrf4Xsh+U6Ht/heyH5Toe3+F7Ifk+g7f4Xsh+U6Ht/heyH5Toe3+F7Ifk+g7f4Xsh+U6Ht/heyH5Toe3+F7Ifk+g7f4Xsh+U6Ht/heyH5Toe3+F7Ifk+g7f4Xsh+U6Ht/heyH5Toe3+F7Ifk+g7f4Xsh+U6Ht/heyH5Toe3+F7Ifk+g7f4Xsh+U6Ht/hf/AgAAAAAAAPgDlyMC5hR72LwAAAABJRU5ErkJggg==" alt="Photo">
+
+<script>
+  const photo = document.getElementById('photo');
+  let direction = 1; // 1 = right, -1 = left
+
+  function movePhoto() {
+    if(direction === 1) {
+      photo.style.left = 'calc(100% - 150px)'; // Move right
+    } else {
+      photo.style.left = '-150px'; // Move left
+    }
+    direction *= -1; // Reverse direction
+  }
+
+  // Start animation after load
+  window.onload = function() {
+    movePhoto();
+    // Repeat every 2.5s (transition 2s + 0.5s pause)
+    setInterval(movePhoto, 2500);
+  }
+</script>
+
+</body>
+</html>
